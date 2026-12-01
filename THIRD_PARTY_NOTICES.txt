@@ -1,0 +1,33 @@
+THIRD-PARTY MODEL, DATA AND KNOWLEDGE NOTICES
+
+Distribution scope: non-commercial research only. This file must accompany shared training datasets, adapters and derived candidate models. No private chats or synthetic psychotherapy dialogues are included.
+
+1. DeepSeek-R1-Distill-Qwen-1.5B
+   Copyright DeepSeek-AI. MIT License.
+   https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+   Revision ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562.
+
+2. BAAI COIG
+   Apache License 2.0. BAAI COIG contributors; Ge Zhang et al. (2023).
+   https://huggingface.co/datasets/BAAI/COIG
+   Revision 9f25758ec94f82762fb9c09a5c60e908cfb83632.
+
+3. OpenAssistant OASST1
+   Apache License 2.0. OpenAssistant contributors / LAION-AI.
+   https://huggingface.co/datasets/OpenAssistant/oasst1
+   Revision fdf72ae0827c1cda404aff25b6603abec9e3399b.
+
+4. EmpatheticDialogues
+   Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
+   Hannah Rashkin, Eric Michael Smith, Margaret Li, Y-Lan Boureau; Facebook Research (2019).
+   https://huggingface.co/datasets/facebook/empathetic_dialogues
+   Revision 9e2bcd65bc66b458e226f0eda6808bf7d831b3e0.
+   Commercial use is not granted. Derived/shared versions must preserve attribution and the non-commercial restriction.
+
+5. OpenStax Psychology 2e
+   Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+   Rose M. Spielman, William J. Jenkins, Marilyn D. Lovett and contributing authors; OpenStax.
+   https://openstax.org/details/books/psychology-2e
+   Used for retrieval knowledge only, not supervised counselling replies. Adapted knowledge files identify the book, chapters and source pages. Share-alike and non-commercial terms apply.
+
+The existing DeepSeek-R1-Distill-Qwen-7B runtime model remains subject to its own original model terms. No additional commercial rights are granted by this project. This is not medical or psychological advice, diagnosis, treatment, or crisis intervention.

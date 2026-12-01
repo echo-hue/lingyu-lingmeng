@@ -1,0 +1,247 @@
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>聆羽 · 聆梦 — 羽载心事，梦有归处，静听倾诉</title>
+<meta name="description" content="聆羽·聆梦 —— 羽载心事，梦有归处，静听倾诉。">
+<meta name="theme-color" content="#15171c">
+<meta property="og:title" content="聆羽 · 聆梦">
+<meta property="og:description" content="羽载心事，梦有归处，静听倾诉。敬请期待。">
+<meta property="og:image" content="assets/hero-night-hd.jpg">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#15171c;
+    --panel:#1e2027;
+    --gold:#e8c26a;
+    --fg:#f2f0ea;
+    --muted:#8b909a;
+    --line:rgba(232,194,106,.16);
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",STSong,SimSun,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--fg);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.75;overflow-x:hidden;
+  }
+  /* 首屏背景：夜色中捧着羽毛的女孩 */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;isolation:isolate;
+    background:#15171c url("assets/hero-night-hd.jpg") 44% 50% / cover no-repeat;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 50% 40%, rgba(21,23,28,.10) 0%, rgba(21,23,28,.52) 58%, rgba(21,23,28,.86) 100%),
+      linear-gradient(180deg, rgba(21,23,28,.62) 0%, rgba(21,23,28,.12) 32%, rgba(21,23,28,.42) 66%, var(--bg) 100%);
+  }
+  /* 细颗粒：掩盖渐变与暗部的涂抹感，让画面更像胶片 */
+  .grain{
+    position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.045;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:180px 180px;
+  }
+  .hero-inner{
+    position:relative;text-align:center;padding:0 28px 64px;transition:opacity .9s ease;
+    text-shadow:0 2px 28px rgba(6,8,12,.55);
+  }
+  /* 文字后方局部压暗，保证压在人像上时仍然清晰 */
+  .hero-inner::before{
+    content:"";position:absolute;left:-40px;right:-40px;top:-72px;bottom:-44px;z-index:-1;
+    background:radial-gradient(closest-side, rgba(10,12,16,.84), rgba(10,12,16,.52) 56%, rgba(10,12,16,0) 100%);
+  }
+  .mark{
+    width:152px;height:auto;display:block;margin:0 auto 20px;opacity:.98;
+    filter:drop-shadow(0 0 26px rgba(150,190,255,.34));
+  }
+  .brand{
+    font-family:var(--serif);font-size:clamp(28px,8.4vw,40px);font-weight:400;
+    letter-spacing:.22em;text-indent:.22em;color:#fff;
+  }
+  .brand .dot{color:var(--gold);margin:0 .10em;text-indent:0}
+  .en{
+    margin-top:12px;font-family:"Optima","Palatino Linotype",Palatino,"Times New Roman",serif;
+    font-size:13px;letter-spacing:.26em;color:rgba(236,242,255,.62);
+  }
+  .verse{
+    margin:22px auto 0;font-size:13px;line-height:2;letter-spacing:.18em;
+    color:rgba(242,240,234,.66);
+  }
+  .scroll-hint{
+    position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+    width:1px;height:46px;background:linear-gradient(180deg,transparent,var(--gold));
+    opacity:.55;animation:hint 2.6s ease-in-out infinite;
+  }
+  @keyframes hint{0%,100%{opacity:.18;transform:translateX(-50%) scaleY(.6)}50%{opacity:.7;transform:translateX(-50%) scaleY(1)}}
+
+  /* 窄屏：竖构图裁切会放大人物，文字改为落在下方暗部，避免压住脸 */
+  @media (max-width:760px){
+    .hero{align-items:flex-end}
+    .hero-inner{padding:0 24px 82px}
+    .hero::after{
+      background:
+        radial-gradient(120% 70% at 50% 34%, rgba(21,23,28,0) 0%, rgba(21,23,28,.30) 62%, rgba(21,23,28,.55) 100%),
+        linear-gradient(180deg, rgba(21,23,28,.55) 0%, rgba(21,23,28,.10) 28%, rgba(21,23,28,.52) 54%, rgba(21,23,28,.90) 76%, var(--bg) 100%);
+    }
+    .hero-inner::before{
+      left:-30px;right:-30px;top:-56px;bottom:-60px;
+      background:radial-gradient(closest-side, rgba(10,12,16,.86), rgba(10,12,16,.50) 58%, rgba(10,12,16,0) 100%);
+    }
+    .mark{width:118px;margin-bottom:16px}
+  }
+
+  /* ---------- 正文 ---------- */
+  main{max-width:680px;margin:0 auto;padding:0 30px}
+  section{padding:82px 0;border-top:1px solid rgba(255,255,255,.06)}
+  section:first-of-type{border-top:0;padding-top:68px}
+  .kicker{
+    display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.34em;
+    color:var(--gold);margin-bottom:24px;
+  }
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2{
+    font-family:var(--serif);font-size:clamp(23px,2.2vw,28px);font-weight:400;letter-spacing:.10em;
+    line-height:1.62;margin-bottom:20px;
+  }
+  p.body{font-size:15px;line-height:1.95;color:rgba(242,240,234,.74);letter-spacing:.02em}
+  p.body + p.body{margin-top:15px}
+
+  .litany{margin-top:34px;display:grid;gap:22px}
+  .lit{display:flex;align-items:baseline;gap:16px}
+  .lit b{
+    font-family:var(--serif);font-weight:400;font-size:17px;color:var(--gold);
+    letter-spacing:.22em;flex:0 0 auto;
+  }
+  .lit span{font-size:14px;line-height:1.95;color:rgba(242,240,234,.64)}
+
+  .quote{
+    margin-top:36px;padding-left:20px;border-left:1px solid var(--line);
+    font-family:var(--serif);font-size:16px;line-height:2.1;
+    color:rgba(242,240,234,.78);letter-spacing:.06em;
+  }
+  .fineprint{
+    margin-top:28px;font-size:11.5px;line-height:2;letter-spacing:.05em;
+    color:rgba(242,240,234,.40);
+  }
+
+  .expect{padding:110px 0 24px;text-align:center}
+  .expect::before{
+    content:"";display:block;width:1px;height:38px;margin:0 auto 34px;
+    background:linear-gradient(180deg,transparent,var(--line));
+  }
+  .expect .line{
+    font-size:14px;line-height:2.2;letter-spacing:.14em;color:rgba(242,240,234,.55);
+  }
+  .expect .word{
+    margin-top:36px;font-family:var(--serif);font-size:clamp(22px,6.2vw,29px);
+    color:var(--gold);letter-spacing:.52em;text-indent:.52em;opacity:.94;
+  }
+  .expect .sub{
+    margin-top:18px;font-size:11px;letter-spacing:.34em;text-indent:.34em;
+    color:rgba(242,240,234,.38);
+  }
+
+  footer{
+    max-width:680px;margin:0 auto;padding:58px 30px 68px;border-top:1px solid rgba(255,255,255,.06);
+    display:flex;flex-direction:column;gap:8px;font-size:11.5px;color:var(--muted);letter-spacing:.12em;
+  }
+
+  /* ---------- 桌面端：把首屏与正文的尺度整体放大一档 ---------- */
+  @media (min-width:900px){
+    .mark{width:176px;margin-bottom:26px}
+    .brand{font-size:48px;letter-spacing:.26em;text-indent:.26em}
+    .en{font-size:14px;letter-spacing:.30em;margin-top:14px}
+    .verse{font-size:14.5px;margin-top:26px;letter-spacing:.22em}
+    .hero-inner{padding-bottom:40px}
+    section{padding:96px 0}
+    section:first-of-type{padding-top:80px}
+  }
+  footer .f-brand{font-family:var(--serif);font-size:13px;color:rgba(242,240,234,.72);letter-spacing:.18em}
+
+  /* ---------- 入场 ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .scroll-hint{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hero-inner" id="heroText">
+    <img class="mark" src="assets/logo.png" alt="聆羽·聆梦 标识" width="152" height="155">
+    <h1 class="brand">聆羽<span class="dot">·</span>聆梦</h1>
+    <div class="en">Lingyu · Lingmeng</div>
+    <p class="verse">羽载心事，梦有归处，静听倾诉</p>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<main>
+
+  <section class="reveal">
+    <div class="kicker">Ⅰ · 缘起</div>
+    <h2>有些话，<br>很难说出口。</h2>
+    <p class="body">所以我们留了一个安静的地方。你想说的时候，它就在。</p>
+    <p class="body">不用想好怎么开口，想到哪儿，就说到哪儿。</p>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">Ⅱ · 它是谁</div>
+    <h2>一个愿意听你说话的<br>AI 伙伴。</h2>
+    <p class="body">它不抢话，也不急着给建议。你说多久，它就听多久。</p>
+
+    <div class="litany">
+      <div class="lit"><b>听</b><span>你停下来的时候，它不会催你。</span></div>
+      <div class="lit"><b>记</b><span>你说过的事，只有你愿意留下的，才会留下。</span></div>
+      <div class="lit"><b>守</b><span>它不替你做决定，也不会越过你划下的线。</span></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">Ⅲ · 边界</div>
+    <h2>能陪你，<br>但不替你做主。</h2>
+    <p class="body">心里堵、话说不清，都可以和它说。但它不是医生，也不会假装什么都懂。</p>
+    <div class="quote">它是一盏灯，路还是得你自己走。</div>
+    <p class="fineprint">它不提供心理咨询，也不作诊断。若你正身处危险，请立即联系身边的人，或拨打 12356（心理援助）、120（急救）。</p>
+  </section>
+
+  <section class="reveal expect">
+    <p class="line">它还在准备中。<br>等准备好了，再和你说第一句话。</p>
+    <div class="word">敬请期待</div>
+    <div class="sub">SOMETHING QUIET IS COMING</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="f-brand">聆羽 · 聆梦　Lingyu · Lingmeng</div>
+  <div>© 2026</div>
+</footer>
+
+<script>
+  (function(){
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      items.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>
+

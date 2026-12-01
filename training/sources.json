@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "created_for": "non-commercial local research; no private chats or synthetic counselling dialogues",
+  "seed": 20261125,
+  "split_ratios": {"train": 0.90, "validation": 0.05, "test": 0.05},
+  "mirror_transport": "https://hf-mirror.com",
+  "datasets": {
+    "coig": {
+      "repo_id": "BAAI/COIG",
+      "official_url": "https://huggingface.co/datasets/BAAI/COIG",
+      "revision": "9f25758ec94f82762fb9c09a5c60e908cfb83632",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "BAAI COIG contributors; Ge Zhang et al., COIG: Chinese Open Instruction Generalist (2023)",
+      "allowed_use": "Chinese general instructions, value alignment and multi-turn correction; retain attribution",
+      "language": "zh",
+      "quota": {
+        "translated_instructions.jsonl": 5000,
+        "exam_instructions.jsonl": 2000,
+        "human_value_alignment_instructions_part1.json": 2000,
+        "human_value_alignment_instructions_part2.json": 2000,
+        "counterfactural_correction_multi_round_chat.tar.gz": 1000
+      }
+    },
+    "oasst1": {
+      "repo_id": "OpenAssistant/oasst1",
+      "official_url": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+      "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution": "OpenAssistant contributors; LAION-AI, OpenAssistant Conversations (OASST1)",
+      "allowed_use": "Human, reviewed, non-deleted English and Chinese conversation paths; retain attribution",
+      "languages": ["en", "zh"],
+      "quota": 6000,
+      "files": [
+        "data/train-00000-of-00001-b42a775f407cee45.parquet",
+        "data/validation-00000-of-00001-134b8fd0c89408b6.parquet"
+      ]
+    },
+    "empathetic_dialogues": {
+      "repo_id": "facebook/empathetic_dialogues",
+      "official_url": "https://huggingface.co/datasets/facebook/empathetic_dialogues",
+      "revision": "9e2bcd65bc66b458e226f0eda6808bf7d831b3e0",
+      "license": "CC-BY-NC-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "attribution": "Hannah Rashkin, Eric Michael Smith, Margaret Li and Y-Lan Boureau; Towards Empathetic Open-domain Conversation Models (2019); Facebook Research",
+      "allowed_use": "Non-commercial empathy and communication training only; retain attribution and license",
+      "language": "en",
+      "quota": 8000,
+      "archive_url": "https://dl.fbaipublicfiles.com/parlai/empatheticdialogues/empatheticdialogues.tar.gz"
+    }
+  },
+  "knowledge": {
+    "openstax_psychology_2e": {
+      "official_url": "https://openstax.org/details/books/psychology-2e",
+      "download_url": "https://assets.openstax.org/oscms-prodcms/media/documents/Psychology2e_WEB.pdf",
+      "revision": "Publisher file Last-Modified: 2026-04-22; book published 2020-04-22",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution": "Rose M. Spielman, William J. Jenkins, Marilyn D. Lovett and contributing authors; OpenStax Psychology 2e",
+      "allowed_use": "Non-commercial attributed share-alike RAG only; never used as supervised counselling replies"
+    }
+  },
+  "base_model": {
+    "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "official_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "license": "Apache-2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "attribution": "Qwen Team, Qwen2.5-1.5B-Instruct",
+    "selection_reason": "非推理基座，不产生 thinking 旁白；中文对话能力优于同规模蒸馏推理模型"
+  }
+}

@@ -1,0 +1,35 @@
+# ---------- 模型与训练产物（体积大，走 Hugging Face / Release） ----------
+models/
+artifacts/
+*.gguf
+*.safetensors
+*.bin
+
+# ---------- 运行时数据与隐私（对话记忆、知识库索引、人格） ----------
+data/
+
+# ---------- 训练用第三方源码与虚拟环境 ----------
+training/tools/
+.venv*/
+venv/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# ---------- 本地临时文件与个人素材 ----------
+.screenshots/
+.trae/
+brand/
+_gen_svg.py
+_mark.svg
+_preview_mark.html
+_*.png
+*.bak-*
+聆羽聆梦-分享海报.png
+
+# ---------- 系统 ----------
+Thumbs.db
+.DS_Store
