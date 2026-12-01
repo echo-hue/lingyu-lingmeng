@@ -4,6 +4,8 @@
 
 > 说明：本项目是情感陪伴与倾听工具，**不是**心理咨询、诊断、治疗或危机干预服务。详见「安全边界与免责声明」。
 
+![界面](docs/app.png)
+
 本项目开源的是**代码**；模型权重、训练产物与数据不随仓库分发（体积与授权原因）。
 
 ---
@@ -35,6 +37,8 @@
 │   ├── safety.py           # 危机识别与兜底话术
 │   └── response_logic.py   # 核心科普直答与回答指引
 ├── training/               # QLoRA 训练、数据准备、评测、GGUF 导出脚本
+├── examples/knowledge/     # 示例知识库（自写，可直接复制到 data/knowledge）
+├── docs/                   # 界面截图
 ├── THIRD_PARTY_NOTICES.txt # 第三方模型 / 数据 / 知识许可
 └── requirements.txt
 ```
@@ -64,17 +68,29 @@ pip install llama-cpp-python --force-reinstall --no-cache-dir
 
 ### 2. 模型
 
-把 GGUF 放到 `models/`，文件名与 `chat_ai/config.py` 中 `MODEL_FILE` 一致：
+默认模型是 **DeepSeek-R1-Distill-Qwen-7B** 的 **Q4_K_M** 量化版，约 **4.4 GB**。文件名必须与 `chat_ai/config.py` 里的 `MODEL_FILE` 一致：
 
 ```
 models/DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf
 ```
 
-模型可由 `training/export_gguf.py` 从微调结果导出，或直接使用上游发布的量化版本（遵守其许可）。
+获取方式任选一种：
+
+- **上游 GGUF**：在 Hugging Face 搜索 `DeepSeek-R1-Distill-Qwen-7B GGUF`，下载 Q4_K_M 量化的单文件，重命名为上面的文件名放入 `models/`。
+- **自行转换**：下载原始权重后，用 `training/export_gguf.py` 转成 GGUF 并量化（见脚本内说明）。
+
+模型权重遵循其自身许可，详见 `THIRD_PARTY_NOTICES.txt`。
 
 ### 3. 知识库
 
 把 Markdown / 文本资料放进 `data/knowledge/`，首次启动会自动构建索引；也可在界面点「重建知识库索引」。目录为空时应用仍可运行，只是没有检索增强。
+
+想先看效果，可以把仓库里的示例复制过去（这些示例为本项目自写，可自由使用）：
+
+```bash
+mkdir data\knowledge
+copy examples\knowledge\*.md data\knowledge\
+```
 
 ### 4. 启动
 
