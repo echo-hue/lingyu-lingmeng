@@ -23,6 +23,7 @@ __pycache__/
 .screenshots/
 .trae/
 brand/
+site/
 _gen_svg.py
 _mark.svg
 _preview_mark.html
